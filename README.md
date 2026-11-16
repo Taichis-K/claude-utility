@@ -10,7 +10,7 @@ Claude Code の共通資産(コマンド・スクリプト・スキル)を複数
 | `CLAUDE.md` | このリポジトリの作業ルール(公開・コミット前チェックルール)。取り込み対象ではない |
 | `commands/` | スラッシュコマンド(例: `/open-claude`) |
 | `scripts/` | コマンドから呼ばれる補助スクリプト(例: `open-claude.ps1` / `open-claude.sh`) |
-| `skills/` | スキル(例: `grill-me`、`context-layering`、`context-declutter`、`sync-vs-name`、`game-making`) |
+| `skills/` | スキル(例: `grill-me`、`context-layering`、`context-declutter`、`sync-vs-name`) |
 | `docs/` | 機能ごとの取り込み手順([SETUP.md](docs/SETUP.md)) |
 
 認証情報・履歴・セッションなどのマシン固有データはリポジトリに含めない。
@@ -54,14 +54,6 @@ AI が探索で読みにいく範囲から読む必要のないものを外し�
 Claude Code 2.1.309 以降は本体が名前を戻すので、普段は不要(ずれたときの手動用)。
 
 - [skills/sync-vs-name/SKILL.md](skills/sync-vs-name/SKILL.md)
-
-### `game-making`(スキル)
-
-ゲームを作る・直す・見直すときの進め方と、公開前の確かめ方。
-頼まれた範囲を守る、初見の人の頭で通す、明かす順番、演出の順番と重なり、絵は実際の大きさで見る、
-音は録って測る、確かめる道具を不具合と一緒に作る、確かめたことと確かめていないことを分けて報告する。
-
-- [skills/game-making/SKILL.md](skills/game-making/SKILL.md)
 
 ## 使い方
 

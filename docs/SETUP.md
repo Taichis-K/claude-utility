@@ -23,7 +23,6 @@
 | [context-layering](#context-layering) | スキル | 共通 | なし |
 | [context-declutter](#context-declutter) | スキル | 共通 | なし |
 | [sync-vs-name](#sync-vs-name) | スキル | 共通（VSCode 拡張向け） | なし |
-| [game-making](#game-making) | スキル | 共通 | なし |
 
 ---
 
@@ -145,23 +144,3 @@ SESSION_NAME_SYNCED session name updated to match the conversation title
   name  : '<会話タイトル>'  (session name shown in /list-agents)
   ...
 ```
-
----
-
-## game-making
-
-ゲームを作る・直す・見直すときの進め方と、公開前の確かめ方。
-
-### 置くファイル
-
-| リポジトリ | 置き先 |
-|---|---|
-| `skills/game-making/SKILL.md` | `~/.claude/skills/game-making/SKILL.md` |
-
-### 追加の設定
-
-なし。
-
-### 確かめ方
-
-新しいセッションで `/game-making` が候補に出ればよい。
