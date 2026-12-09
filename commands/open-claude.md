@@ -55,8 +55,7 @@ bash "$HOME/.claude/scripts/open-claude.sh"
   Windows=`%APPDATA%\Code\logs`、macOS=`~/Library/Application Support/Code/logs`。
   **拡張ホストは再起動しうるので 1 行目だけでなくファイル全体を見る**（macOS の実測では、
   自分の拡張ホストの `started` 行がファイル先頭ではなく途中にあった）。
-- フォアグラウンド化は**不要**。かつて必要だと考えたのは誤りで、実際は下記の環境変数の
-  除去に失敗していただけだった。フォーカスを奪うコードは持たせないこと。
+- フォアグラウンド化は**不要**。フォーカスを奪うコードは持たせないこと。
 
 ## 環境変数の罠（Windows。ここを間違えると無言で失敗する）
 
