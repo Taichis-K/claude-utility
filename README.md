@@ -61,7 +61,7 @@ Claude Code 2.1.309 以降は本体が名前を戻すので、普段は不要(�
 取り込むものではなく、複数のプロジェクトで使う仕組みとハマりどころのメモ。
 
 - [docs/tips/session-trigger.md](docs/tips/session-trigger.md) — SessionStart で起動した常駐プロセスから、
-  `claude -p` を中継役にして特定のセッションに知らせる
+  特定のセッションに知らせる（自分のセッションへは受け口に直接書き込み、別のセッションへは `claude -p` を中継役にする）
 
 ## 使い方
 
