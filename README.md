@@ -12,6 +12,7 @@ Claude Code の共通資産(コマンド・スクリプト・スキル)を複数
 | `scripts/` | コマンドから呼ばれる補助スクリプト(例: `open-claude.ps1` / `open-claude.sh`) |
 | `skills/` | スキル(例: `grill-me`、`context-layering`、`context-declutter`、`sync-vs-name`) |
 | `docs/` | 機能ごとの取り込み手順([SETUP.md](docs/SETUP.md)) |
+| `docs/tips/` | 取り込むものではない、仕組みとハマりどころのメモ |
 
 認証情報・履歴・セッションなどのマシン固有データはリポジトリに含めない。
 
@@ -54,6 +55,13 @@ AI が探索で読みにいく範囲から読む必要のないものを外し�
 Claude Code 2.1.309 以降は本体が名前を戻すので、普段は不要(ずれたときの手動用)。
 
 - [skills/sync-vs-name/SKILL.md](skills/sync-vs-name/SKILL.md)
+
+## Tips
+
+取り込むものではなく、複数のプロジェクトで使う仕組みとハマりどころのメモ。
+
+- [docs/tips/session-trigger.md](docs/tips/session-trigger.md) — SessionStart で起動した常駐プロセスから、
+  `claude -p` を中継役にして特定のセッションに知らせる
 
 ## 使い方
 
