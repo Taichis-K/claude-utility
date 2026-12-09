@@ -65,8 +65,8 @@ Claude Code には名前が **3つ**あり、揃わない:
 | **セッション名** | `~/.claude/sessions/<PID>.json` の `name` | **`/list-agents`・他セッションからの送信先** |
 | 表示中のタブ文字列 | VSCode 拡張が会話タイトルを描画したもの（反映が遅れることがある） | 人の目だけ |
 
-セッション名のファイルは **PID がファイル名**になっている。VSCode を開き直すと新しい PID の
-ファイルが作られ、名前は cwd から自動生成（`nameSource: "derived"`）に戻る。
+セッション名のファイルは **PID がファイル名**になっている。2.1.308 以前は、VSCode を開き直すと新しい PID の
+ファイルが作られ、名前は cwd から自動生成（`nameSource: "derived"`）に戻っていた（2.1.309 以降は本体が戻す）。
 起動時に名前を渡す手段（`--name` / `CLAUDE_CODE_SESSION_NAME`）は **VSCode 拡張からは使えない**
 （拡張の設定はワークスペース単位で、セッション単位の入口が無い）。
 なおスクリプトはファイル名の PID ではなく、JSON 内の `sessionId` で対象ファイルを探す。
@@ -78,20 +78,17 @@ Claude Code には名前が **3つ**あり、揃わない:
 - 書くのは `name` と **`nameSource: "user"`**（`/rename` が書く値と同じ）。
   Remote Control や VSCode 拡張のブリッジ経由の `/list-agents` は「人が選んだ名前」以外を
   伏せる（"not chosen by a human are withheld on this connection"）ので、`nameSource` が
-  無いと **"(unnamed session)"** と出る。以前の版は `nameSource` を消して書いていたため
-  これを踏んだ。この版は名前が一致していても `nameSource` が違えば書き直す
+  無いと **"(unnamed session)"** と出る。そのため名前が一致していても `nameSource` が違えば書き直す
 - **効くもの**: 他セッションの `ListAgents` / `SendMessage` の宛先、`claude agents --json`
 - **効かないもの**: 動いているプロセス自身の `ListAgents` 1行目「This session is <名前>」。
   これはメモリ上の値で、ファイルを直しても追随しない。**ここまで揃えたいときだけ
   `/rename` を打つ**（人の操作）
 - **本体との書き込み競合**（2026-09-23 実測）: VSCode を開き直して複数セッションが同時に
   resume すると、本体がセッション情報ファイルを開いている瞬間に当たる。Windows ではその間
-  `os.replace` が PermissionError になり、旧版は即 `NOT_SYNCED cannot read/write` で諦めていた。
-  現版は読み書きの失敗を最大 6 回（0.25 秒間隔）やり直し、`os.replace` が拒否されたときは
-  同じファイルへの上書きに切り替える。`NOT_SYNCED` の 1 行目には最後のエラーが付く
+  `os.replace` が PermissionError になる。そのため読み書きの失敗を最大 6 回（0.25 秒間隔）やり直し、
+  `os.replace` が拒否されたときは同じファイルへの上書きに切り替える。`NOT_SYNCED` の 1 行目には最後のエラーが付く
 - **SessionStart フックの `startup`**（新規セッション）では transcript も会話タイトルもまだ
-  無いので、スクリプトは何も出力しない（以前は毎回 `SESSION_NAME_UNKNOWN` が会話に流れていた）。
-  `resume` / `clear` / `compact` では従来どおり結果を出す
+  無いので、スクリプトは何も出力しない。`resume` / `clear` / `compact` では結果を出す
 
 ## SessionStart フックとしての登録と出力（2.1.308 以前向け）
 

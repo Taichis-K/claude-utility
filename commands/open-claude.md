@@ -43,7 +43,7 @@ bash "$HOME/.claude/scripts/open-claude.sh"
 - しかし VS Code 本体の `URLHandlerRouter#routeCall()` はクエリの `windowId=<数値>` を読み、
   `window:<id>` に一致する接続へルーティングする。**未文書だが Windows / macOS の両方で
   実測で動作を確認済み**（別ウィンドウをアクティブにした状態で自ウィンドウの `windowId` を
-  送り、非アクティブな自ウィンドウにタブが開くことを確認。macOS 側の A/B は README 参照）。
+  送り、非アクティブな自ウィンドウにタブが開くことを確認）。
   `windowId=_blank` は新規ウィンドウを強制する。
   **一致する接続が無いときは黙ってフォールバックする**（存在しない `windowId=999` を送っても
   アクティブなウィンドウに開くことを macOS で実測）。ここは OS 非依存の本体側コード。
